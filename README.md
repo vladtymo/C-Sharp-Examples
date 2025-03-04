@@ -1,4 +1,4 @@
-# C# Examples for PD221 Group
+# C# Examples
 
 ### Topics
 - [Exceptions](https://github.com/vladtymo/C-Sharp-Exceptions)
