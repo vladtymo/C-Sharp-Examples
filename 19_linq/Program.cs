@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections;
+using System.Linq;
 
 namespace _19_linq
 {
@@ -13,15 +14,16 @@ namespace _19_linq
         LINQ to DataSet:        застосовується під час роботи з об'єктом DataSet
         Parallel LINQ (PLINQ):  використовується для виконання паралельної запитів 
     */
+
     internal class Program
     {
         static void Main(string[] args)
         {
             int[] array = { 1, 5, 5, 120, 6, 6, -4, 44, -30, -1, -1, 0, 4, 194, 242, 52 };
-            string[] colors = { "red", "gray", "white", "blue", "green", "yellow", "cyan", "dark" };
+            List<string> colors = new List<string> { "red", "gray", "white", "blue", "green", "yellow", "cyan", "dark" };
 
-            var copy = array.Where((x) => x > 10);
-            
+            var copy2 = array.Where(x => x > 10);
+
             Product[] products =
             {
                 new Product() { Model = "Samsung", Price = 345.5M, Category = "Phone" },

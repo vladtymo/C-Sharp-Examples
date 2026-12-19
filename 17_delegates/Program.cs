@@ -45,7 +45,11 @@
             
             // invoke delegate methods
             operation?.Invoke(30, 5); // 35
-            
+
+            Summ(3, 65);
+            Div(10, 5);
+            Sub(4, 7);
+
             // change method reference
             operation = Div;
 
