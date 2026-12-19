@@ -10,7 +10,7 @@
         public int Age => DateTime.Now.Year - Birthdate.Year; // readonly property
 
         // event - incapsulate delegate and give -= += interface only
-        public event Action<string, int> CelebrateEvent;
+        public event Action<string, int> BirthdayCelebration;
         public event Action Anniversary;
 
         // human manage the celebrate event invokation time
@@ -18,9 +18,9 @@
         {
             Console.WriteLine($"{Name} is celebrating his birthday. He is {Age} years old!");
             Console.WriteLine(new string('-', 30));
-            
+
             // notify all friends
-            CelebrateEvent?.Invoke(this.Name, this.Age);
+            BirthdayCelebration?.Invoke(this.Name, this.Age);
             // notify about anniversary
             if (Age % 10 == 0)
                 Anniversary?.Invoke();
@@ -53,7 +53,7 @@
             Human human = new()
             {
                 Name = "Donald",
-                Birthdate = new DateTime(1983, 3, 16),
+                Birthdate = new DateTime(1986, 3, 16),
                 Addresss = "San-Francisko, USA"
             };
 
@@ -66,17 +66,20 @@
             Friend andres = new Friend() { Name = "Andres" };
 
             // subscribe
-            human.CelebrateEvent += bob.Congratulate;
-            human.CelebrateEvent += john.Congratulate;
-            human.CelebrateEvent += andres.Congratulate;
-            human.CelebrateEvent += (name, age) => Console.WriteLine("Play Rock music for you!");
+            human.BirthdayCelebration += bob.Congratulate;
+            human.BirthdayCelebration += john.Congratulate;
+            human.BirthdayCelebration += andres.Congratulate;
+            human.BirthdayCelebration += (name, age) => Console.WriteLine("Play Rock music for you!");
 
             // unsubscribe
-            human.CelebrateEvent -= bob.Congratulate;
+            human.BirthdayCelebration -= bob.Congratulate;
 
             // cannot access to event properties
-            //human.CelebrateEvent = null;
+            //human.BirthdayCelebration = null;
+            //human.BirthdayCelebration.Invoke("aerga", 4);
 
+            human.Celebrate();
+            human.Celebrate();
             human.Celebrate();
         }
 
